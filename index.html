@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyViva CPCT Online Test Series – Top 20 MCQ Quiz #02</title>
+<style>
+:root {
+  --bg: #0b1020;
+  --bg2: #121826;
+  --bg3: #1e293b;
+  --card: rgba(255,255,255,0.07);
+  --card-hover: rgba(255,255,255,0.11);
+  --accent: #00d4ff;
+  --correct: #00ff88;
+  --wrong: #ff4d6d;
+  --text: #ffffff;
+  --text2: #b0bec5;
+  --border: rgba(255,255,255,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --radius: 14px;
+}
+.light {
+  --bg: #f0f4f8;
+  --bg2: #e2e8f0;
+  --bg3: #cbd5e1;
+  --card: rgba(255,255,255,0.9);
+  --card-hover: rgba(255,255,255,1);
+  --text: #1a202c;
+  --text2: #4a5568;
+  --border: rgba(0,0,0,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;transition:background .3s,color .3s;}
+/* STICKY HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(11,16,32,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 16px;}
+.light .header{background:rgba(240,244,248,0.96);}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.logo{font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+.logo span{color:var(--text);font-weight:400;font-size:.9rem;margin-left:6px;}
+.live-counters{display:flex;gap:8px;flex-wrap:wrap;}
+.lc-item{background:rgba(0,212,255,0.1);border:1px solid var(--accent);border-radius:20px;padding:5px 12px;font-size:.74rem;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:5px;}
+.lc-item b{color:var(--accent);font-size:.85rem;}
+.header-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap;}
+.btn:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+.btn.active-lang{background:var(--accent);color:#000;border-color:var(--accent);}
+.btn-reset{background:rgba(255,77,109,0.15);border-color:var(--wrong);color:var(--wrong);}
+.btn-reset:hover{background:var(--wrong);color:#fff;}
+/* BADGE ROW */
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.badge{background:rgba(124,58,237,0.12);border:1px solid #7c3aed;color:#c4b5fd;border-radius:20px;padding:4px 12px;font-size:.72rem;font-weight:600;}
+.light .badge{color:#5b21b6;}
+/* STATS BAR */
+.stats-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.75rem;text-align:center;}
+.stat b{display:block;font-size:1rem;color:var(--accent);}
+.stat.correct b{color:var(--correct);}
+.stat.wrong b{color:var(--wrong);}
+/* SEARCH */
+.search-wrap{margin-top:8px;}
+.search-wrap input{width:100%;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text);font-size:.9rem;outline:none;transition:.2s;}
+.search-wrap input:focus{border-color:var(--accent);}
+/* MAIN */
+.main{max-width:860px;margin:0 auto;padding:24px 14px 120px;}
+.section-heading{background:linear-gradient(90deg,var(--accent),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.1rem;font-weight:800;margin:24px 0 12px;letter-spacing:.5px;}
+/* QUESTION CARD */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;transition:.25s;box-shadow:var(--shadow);}
+.q-card:hover{background:var(--card-hover);}
+.q-num{font-size:.72rem;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:4px;}
+.q-text{font-size:.97rem;font-weight:600;line-height:1.55;margin-bottom:14px;}
+.options{display:grid;gap:7px;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;transition:.2s;font-size:.88rem;line-height:1.45;}
+.opt:hover:not(.disabled){background:rgba(0,212,255,0.08);border-color:var(--accent);}
+.opt.correct{background:rgba(0,255,136,0.12)!important;border-color:var(--correct)!important;color:var(--correct);}
+.opt.wrong{background:rgba(255,77,109,0.12)!important;border-color:var(--wrong)!important;color:var(--wrong);}
+.opt.disabled{cursor:default;}
+.opt-key{font-weight:700;min-width:20px;}
+.ans-area{margin-top:10px;font-size:.85rem;color:var(--text2);border-top:1px solid var(--border);padding-top:8px;}
+.ans-reveal{color:var(--correct);font-weight:700;}
+/* ANSWER KEY */
+.ans-key{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:30px 0;}
+.ans-key h3{color:var(--accent);margin-bottom:12px;font-size:1rem;}
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;}
+.ans-item{background:var(--bg3);border-radius:6px;padding:5px 8px;font-size:.78rem;text-align:center;}
+.ans-item b{color:var(--accent);}
+/* SHOW ALL BTN AT BOTTOM */
+.bottom-bar{text-align:center;margin:28px 0 10px;}
+.btn-show-all{padding:10px 28px;border-radius:10px;border:2px solid var(--accent);background:rgba(0,212,255,0.1);color:var(--accent);font-size:.95rem;font-weight:700;cursor:pointer;transition:.2s;}
+.btn-show-all:hover{background:var(--accent);color:#000;}
+/* SUBMIT & RESULT */
+.submit-wrap{text-align:center;margin:30px 0 10px;}
+.btn-submit{padding:13px 40px;border-radius:12px;border:none;background:linear-gradient(135deg,#00d4ff,#7c3aed);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;letter-spacing:.5px;box-shadow:0 4px 20px rgba(0,212,255,0.3);transition:.2s;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,212,255,0.45);}
+/* RESULT CARD */
+.result-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.result-overlay.show{display:flex;}
+.result-card{background:linear-gradient(145deg,#121826,#1e293b);border:1.5px solid var(--accent);border-radius:20px;padding:36px 32px;max-width:480px;width:100%;text-align:center;position:relative;box-shadow:0 0 60px rgba(0,212,255,0.2);}
+.result-close{position:absolute;top:12px;right:16px;font-size:1.4rem;cursor:pointer;color:var(--text2);}
+.result-title{font-size:1.6rem;font-weight:800;color:var(--accent);margin-bottom:6px;}
+.result-emoji{font-size:3rem;margin-bottom:8px;}
+.result-score{font-size:3.2rem;font-weight:900;background:linear-gradient(90deg,#00ff88,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.result-pct{font-size:1.1rem;color:var(--text2);margin-bottom:18px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.rs{background:rgba(255,255,255,0.07);border-radius:10px;padding:10px 6px;}
+.rs-val{font-size:1.5rem;font-weight:800;}
+.rs-val.c{color:var(--correct);}
+.rs-val.w{color:var(--wrong);}
+.rs-val.s{color:#ffd700;}
+.rs-lbl{font-size:.72rem;color:var(--text2);}
+.result-grade{font-size:1.1rem;font-weight:700;padding:10px;border-radius:10px;margin-top:4px;}
+.grade-a{background:rgba(0,255,136,0.15);color:var(--correct);}
+.grade-b{background:rgba(0,212,255,0.15);color:var(--accent);}
+.grade-c{background:rgba(255,215,0,0.15);color:#ffd700;}
+.grade-d{background:rgba(255,77,109,0.15);color:var(--wrong);}
+/* TOAST */
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid var(--accent);color:var(--accent);padding:10px 22px;border-radius:10px;font-size:.88rem;font-weight:600;opacity:0;transition:.3s;z-index:300;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#000;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,212,255,0.4);z-index:150;}
+.back-top.show{display:flex;}
+/* START PAGE OVERLAY */
+.start-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;}
+.start-overlay.hide{display:none;}
+.start-card{background:linear-gradient(145deg,#121826,#1e293b);border:1.5px solid var(--accent);border-radius:20px;padding:32px 28px;max-width:480px;width:100%;text-align:center;box-shadow:0 0 60px rgba(0,212,255,0.25);}
+.start-title{font-size:1.4rem;font-weight:800;color:var(--accent);margin-bottom:10px;}
+.start-desc{font-size:.9rem;color:var(--text2);margin-bottom:16px;line-height:1.6;}
+.start-topics{list-style:none;text-align:left;display:grid;gap:6px;margin:0 auto 22px;max-width:320px;}
+.start-topics li{font-size:.86rem;color:var(--text);background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:7px 12px;}
+.btn-start{padding:13px 40px;border-radius:12px;border:none;background:linear-gradient(135deg,#00d4ff,#7c3aed);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;letter-spacing:.5px;box-shadow:0 4px 20px rgba(0,212,255,0.3);}
+.btn-start:hover{transform:translateY(-2px);}
+/* TELEGRAM BOX */
+.telegram-box{background:linear-gradient(135deg,rgba(0,136,204,0.14),rgba(0,212,255,0.08));border:1.5px solid #0088cc;border-radius:var(--radius);padding:22px 20px;margin:26px 0;text-align:center;}
+.telegram-box h3{color:#29b6f6;font-size:1.05rem;margin-bottom:6px;}
+.telegram-box p{font-size:.88rem;color:var(--text2);margin-bottom:10px;}
+.telegram-perks{list-style:none;display:inline-block;text-align:left;margin:0 auto 16px;}
+.telegram-perks li{font-size:.86rem;padding:3px 0;}
+.btn-telegram{display:inline-block;padding:12px 30px;border-radius:10px;border:none;background:#0088cc;color:#fff;font-size:.95rem;font-weight:800;cursor:pointer;text-decoration:none;letter-spacing:.3px;}
+.btn-telegram:hover{background:#029ae6;}
+/* FOOTER */
+.site-footer{text-align:center;padding:22px 14px 30px;color:var(--text2);font-size:.82rem;border-top:1px solid var(--border);}
+.site-footer .f-title{color:var(--accent);font-weight:700;margin-bottom:4px;}
+/* WARNING CARD */
+.warn-card{border-color:orange;background:rgba(255,165,0,0.06);}
+.warn-card .q-num{color:orange;}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .header-top{flex-direction:column;align-items:flex-start;}
+  .result-card{padding:24px 16px;}
+  .result-score{font-size:2.4rem;}
+  .header{padding:8px 10px;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .logo{font-size:1.05rem;}
+  .logo span{font-size:.75rem;}
+  .btn{padding:5px 10px;font-size:.72rem;}
+  .stats-bar{gap:6px;margin-top:6px;}
+  .stat{padding:3px 7px;font-size:.68rem;}
+  .stat b{font-size:.85rem;}
+  .search-wrap{margin-top:6px;}
+  .search-wrap input{padding:7px 12px;font-size:.85rem;}
+  .main{padding:14px 10px 120px;}
+  .live-counters{gap:5px;}
+  .lc-item{padding:4px 9px;font-size:.68rem;}
+  .lc-item b{font-size:.78rem;}
+}
+html, body{overflow-x:hidden;}
+body{-webkit-overflow-scrolling:touch;}
+/* PRINT HIDDEN (print removed per task) */
+</style>
+</head>
+<body>
+
+<!-- START PAGE OVERLAY -->
+<div class="start-overlay" id="startOverlay">
+  <div class="start-card">
+    <div class="start-title">🟢 Welcome to StudyViva CPCT Quiz</div>
+    <div class="start-desc">इस Online Test में CPCT परीक्षा के लिए महत्वपूर्ण Mixed MCQ शामिल हैं।</div>
+    <ul class="start-topics">
+      <li>✅ Computer Fundamentals</li>
+      <li>✅ MS Office</li>
+      <li>✅ Internet & Networking</li>
+      <li>✅ Number System</li>
+      <li>✅ Shortcut Keys</li>
+      <li>✅ Computer Awareness</li>
+    </ul>
+    <button class="btn-start" onclick="startQuiz()">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo">🔥 StudyViva CPCT Online Test Series <span>Top 20 MCQ Quiz #02</span></div>
+    <div class="header-btns">
+      <button class="btn btn-reset" onclick="resetAll()">🔄 Reset All</button>
+      <button class="btn" id="langBtn" onclick="toggleLang()">🔤 English View</button>
+      <button class="btn" onclick="window.open('https://www.youtube.com/@StudyViva','_blank')">▶️ studyviva</button>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark / Light</button>
+    </div>
+  </div>
+  <div class="badge-row">
+    <span class="badge">📚 CPCT Exam Preparation</span>
+    <span class="badge">📝 Total Questions: 20</span>
+    <span class="badge">🎯 Practice Set</span>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><b id="s-total">20</b>Total</div>
+    <div class="stat"><b id="s-attempted">0</b>Attempted</div>
+    <div class="stat"><b id="s-remaining">20</b>Remaining</div>
+    <div class="stat correct"><b id="s-correct">0</b>Correct</div>
+    <div class="stat wrong"><b id="s-wrong">0</b>Wrong</div>
+    <div class="stat"><b id="s-score">0</b>Score</div>
+    <div class="stat"><b id="s-pct">0%</b>Percent</div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchBox" placeholder="🔍 Question, Option, Number से खोजें..." oninput="searchQuiz(this.value)">
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent"></div>
+
+<!-- SHOW ALL ANSWERS (bottom) -->
+<div class="bottom-bar">
+  <button class="btn-show-all" id="showAllBtn" onclick="toggleShowAll()">👁 सभी उत्तर दिखाएं</button>
+</div>
+
+
+
+<!-- SUBMIT BUTTON -->
+<div class="submit-wrap">
+  <button class="btn-submit" onclick="showResult()">✅ Result देखें (Submit)</button>
+</div>
+
+<!-- LIVE COUNTERS (Views / Test Submitted) -->
+<div class="live-counters" id="liveCounters" style="justify-content:center;margin:18px auto 0;max-width:860px;padding:0 14px;">
+  <span class="lc-item" title="Total Views"><b id="lc-views">…</b> 👀 Views</span>
+  <span class="lc-item" title="Test Submitted"><b id="lc-attempts">…</b> ✅ Test Submitted</span>
+</div>
+
+<!-- TELEGRAM JOIN BOX -->
+<div class="main" style="padding-top:0;">
+  <div class="telegram-box">
+    <h3>🔵 📚 CPCT Complete Preparation के लिए</h3>
+    <p>StudyViva Telegram Channel Join करें<br>आपको मिलेगा:</p>
+    <ul class="telegram-perks">
+      <li>✅ CPCT Class Notes PDF</li>
+      <li>✅ Topic Wise One Liners</li>
+      <li>✅ Important MCQ</li>
+      <li>✅ Exam Updates</li>
+    </ul><br>
+    <a class="btn-telegram" href="https://t.me/+RPw9gy8RpweUuBgc" target="_blank">👉 JOIN TELEGRAM CHANNEL</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="site-footer">
+  <div class="f-title">StudyViva CPCT Preparation</div>
+  <div>🔥 Learn • Practice • Succeed.</div>
+</div>
+
+<!-- RESULT OVERLAY -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <span class="result-close" onclick="closeResult()">✕</span>
+    <div class="result-emoji" id="rEmoji">🏆</div>
+    <div class="result-title">🎉 Test Completed</div>
+    <div class="result-score" id="rScore">0/20</div>
+    <div class="result-pct" id="rPct">Score: 0%</div>
+    <div class="result-stats">
+      <div class="rs"><div class="rs-val c" id="rCorrect">0</div><div class="rs-lbl">✅ सही</div></div>
+      <div class="rs"><div class="rs-val w" id="rWrong">0</div><div class="rs-lbl">❌ गलत</div></div>
+      <div class="rs"><div class="rs-val s" id="rSkipped">0</div><div class="rs-lbl">⏭ छोड़े</div></div>
+    </div>
+    <div class="result-grade" id="rGrade"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ========== DATA ==========
+const quizData = [
+  {n:1, q:"Keyboard से Ctrl + Shift + Esc दबाने पर कौन-सा टूल खुलता है, जो Desktop पर चल रहे Processes और Apps को दिखाता/बंद करता है?", opts:["Task Manager","Control Panel","Device Manager","Resource Monitor"], ans:0,
+   eq:"Which tool opens on pressing Ctrl + Shift + Esc, showing/closing processes and apps running on the Desktop?", eopts:["Task Manager","Control Panel","Device Manager","Resource Monitor"]},
+  {n:2, q:"बाइनरी संख्या (1010)₂ का दशमलव (Decimal) मान क्या है?", opts:["8","10","14","12"], ans:1,
+   eq:"What is the decimal value of the binary number (1010)₂?", eopts:["8","10","14","12"]},
+  {n:3, q:"HDMI का पूर्ण रूप क्या है?", opts:["High Data Media Interface","Hyper Digital Multimedia Interface","High-Definition Multimedia Interface","High Display Media Interface"], ans:2,
+   eq:"What is the full form of HDMI?", eopts:["High Data Media Interface","Hyper Digital Multimedia Interface","High-Definition Multimedia Interface","High Display Media Interface"]},
+  {n:4, q:"डिजिटल इंडिया पहल के तहत विभिन्न ई-गवर्नेंस सेवाओं को एक ही मोबाइल ऐप पर उपलब्ध कराने के लिए कौन-सा ऐप लॉन्च किया गया है?", opts:["BHIM","Aarogya Setu","mParivahan","UMANG"], ans:3,
+   eq:"Which app was launched under the Digital India initiative to provide various e-governance services on a single mobile app?", eopts:["BHIM","Aarogya Setu","mParivahan","UMANG"]},
+  {n:5, q:"MP3 ऑडियो फॉर्मेट किस प्रकार की Compression तकनीक का उपयोग करता है?", opts:["Lossless Compression","Lossy Compression","Analog Compression","Uncompressed Format"], ans:1,
+   eq:"Which type of compression technique does the MP3 audio format use?", eopts:["Lossless Compression","Lossy Compression","Analog Compression","Uncompressed Format"]},
+  {n:6, q:"निम्नलिखित में से कौन-सा एक इम्पैक्ट प्रिंटर (Impact Printer) का उदाहरण है?", opts:["Inkjet Printer","Laser Printer","Thermal Printer","Dot Matrix Printer"], ans:3,
+   eq:"Which of the following is an example of an Impact Printer?", eopts:["Inkjet Printer","Laser Printer","Thermal Printer","Dot Matrix Printer"]},
+  {n:7, q:"एल्गोरिदम (Algorithm) क्या है?", opts:["समस्या समाधान के क्रमबद्ध निर्देश","एक प्रोग्रामिंग लैंग्वेज","बिजली बचाने का तरीका","कंप्यूटर का एक भौतिक हिस्सा"], ans:0,
+   eq:"What is an Algorithm?", eopts:["A sequential set of instructions to solve a problem","A programming language","A way to save electricity","A physical part of a computer"]},
+  {n:8, q:"MS Excel में 10 से 50 के बीच यादृच्छिक (Random) पूर्णांक प्राप्त करने के लिए कौन-सा फ़ंक्शन उपयोग किया जाता है?", opts:["=RAND(10,50)","=BETWEENRAND(10,50)","=RANDBETWEEN(10,50)","=RANDOM(10,50)"], ans:2,
+   eq:"Which function is used in MS Excel to get a random integer between 10 and 50?", eopts:["=RAND(10,50)","=BETWEENRAND(10,50)","=RANDBETWEEN(10,50)","=RANDOM(10,50)"]},
+  {n:9, q:"चार्ल्स बैबेज द्वारा डिज़ाइन किया गया पहला मैकेनिकल कंप्यूटर कौन-सा था?", opts:["Abacus","ENIAC","Pascaline","Analytical Engine"], ans:3,
+   eq:"Which was the first mechanical computer designed by Charles Babbage?", eopts:["Abacus","ENIAC","Pascaline","Analytical Engine"]},
+  {n:10, q:"कंप्यूटर की बिना थके लगातार कार्य करने की क्षमता को क्या कहा जाता है?", opts:["Diligence (कर्मठता)","Speed (गति)","Accuracy (सटीकता)","Versatility (बहुमुखी प्रतिभा)"], ans:0,
+   eq:"What is the ability of a computer to work continuously without getting tired called?", eopts:["Diligence","Speed","Accuracy","Versatility"]},
+  {n:11, q:"MS Word 2019 में Envelope और Labels बनाने के लिए किस Tab का उपयोग किया जाता है?", opts:["Home","Review","Mailings","Insert"], ans:2,
+   eq:"Which tab is used to create Envelopes and Labels in MS Word 2019?", eopts:["Home","Review","Mailings","Insert"]},
+  {n:12, q:"Hard Disk की घूर्णन गति (Rotational Speed) किस इकाई में मापी जाती है?", opts:["GHz","RPM","DPI","MBps"], ans:1,
+   eq:"In which unit is the rotational speed of a Hard Disk measured?", eopts:["GHz","RPM","DPI","MBps"]},
+  {n:13, q:"MS Excel 2019 में डिफ़ॉल्ट रूप से एक Worksheet में कितनी Rows होती हैं?", opts:["1,048,576","65,536","32,768","16,384"], ans:0,
+   eq:"How many rows does a worksheet have by default in MS Excel 2019?", eopts:["1,048,576","65,536","32,768","16,384"]},
+  {n:14, q:"Fedora और Ubuntu किस प्रकार के Operating System के उदाहरण हैं?", opts:["Windows आधारित OS","macOS आधारित OS","Linux आधारित OS","DOS आधारित OS"], ans:2,
+   eq:"Fedora and Ubuntu are examples of which type of Operating System?", eopts:["Windows based OS","macOS based OS","Linux based OS","DOS based OS"]},
+  {n:15, q:"MS Excel 2019 में किसी Cell के अंदर डेटा का Mini Chart क्या कहलाता है?", opts:["Microchart","Cell Graph","PivotChart","Sparkline"], ans:3,
+   eq:"What is a mini chart of data inside a cell called in MS Excel 2019?", eopts:["Microchart","Cell Graph","PivotChart","Sparkline"]},
+  {n:16, q:"OSI मॉडल की Transport Layer पर प्रयुक्त Port Number की लंबाई कितनी होती है?", opts:["8 Bits","16 Bits","64 Bits","32 Bits"], ans:1,
+   eq:"What is the length of the Port Number used at the Transport Layer of the OSI model?", eopts:["8 Bits","16 Bits","64 Bits","32 Bits"]},
+  {n:17, q:"RANK फ़ंक्शन का सही Syntax क्या है?", opts:["=RANK(range, number)","=RANK(value, list)","=RANK(number, ref, [order])","=RANK(order, ref)"], ans:2,
+   eq:"What is the correct syntax of the RANK function?", eopts:["=RANK(range, number)","=RANK(value, list)","=RANK(number, ref, [order])","=RANK(order, ref)"]},
+  {n:18, q:"E-Mail में S/MIME प्रोटोकॉल का मुख्य उपयोग क्या है?", opts:["E-Mail को Digital Sign एवं Encrypt करने के लिए","Spam E-Mail रोकने के लिए","Server का स्थान बदलने के लिए","Bulk E-Mail भेजने के लिए"], ans:0,
+   eq:"What is the main use of the S/MIME protocol in E-Mail?", eopts:["To digitally sign and encrypt E-Mail","To stop Spam E-Mail","To change the server location","To send Bulk E-Mail"]},
+  {n:19, q:"CPU में ALU द्वारा किए गए गणना के परिणाम अस्थायी रूप से किस Register में संग्रहीत होते हैं?", opts:["Program Counter","Memory Data Register (MDR)","Instruction Register (IR)","Accumulator"], ans:3,
+   eq:"In which register are the results of calculations performed by the ALU in the CPU temporarily stored?", eopts:["Program Counter","Memory Data Register (MDR)","Instruction Register (IR)","Accumulator"]},
+  {n:20, q:"किस पीढ़ी के कंप्यूटरों में Vacuum Tube के स्थान पर Transistor का उपयोग किया गया था?", opts:["पहली पीढ़ी","दूसरी पीढ़ी","चौथी पीढ़ी","तीसरी पीढ़ी"], ans:1,
+   eq:"In which generation of computers was the Transistor used in place of the Vacuum Tube?", eopts:["1st Generation","2nd Generation","4th Generation","3rd Generation"]}
+];
+
+// ========== STATE ==========
+let userAnswers = new Array(20).fill(null);
+let showAllMode = false;
+let langMode = 'hi'; // 'hi' or 'en'
+const KEYS = ['A','B','C','D'];
+
+// ========== RENDER ==========
+function renderAll(filter='') {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const low = filter.toLowerCase();
+  quizData.forEach((q,i) => {
+    const qText = langMode==='en' ? q.eq : q.q;
+    const opts = langMode==='en' ? q.eopts : q.opts;
+    if(filter){
+      if(!matchesSearch(q, low)) return;
+    }
+    const card = document.createElement('div');
+    card.className = 'q-card' + (q.warn ? ' warn-card' : '');
+    card.id = 'card-'+i;
+    const ua = userAnswers[i];
+    // Build options HTML
+    let optsHtml = '';
+    opts.forEach((opt,oi) => {
+      let cls = 'opt';
+      if(ua !== null || showAllMode) cls += ' disabled';
+      if(showAllMode && ua === null) { if(oi===q.ans) cls += ' correct'; }
+      else if(ua !== null) {
+        if(oi===q.ans) cls += ' correct';
+        else if(oi===ua) cls += ' wrong';
+      }
+      optsHtml += `<div class="${cls}" onclick="answer(${i},${oi})"><span class="opt-key">${KEYS[oi]})</span><span>${opt}</span></div>`;
+    });
+    // Answer area
+    let ansHtml = '<div class="ans-area">';
+    if(ua !== null) {
+      ansHtml += `उत्तर: <span class="ans-reveal">${KEYS[q.ans]}) ${opts[q.ans]}</span>`;
+    } else if(showAllMode) {
+      ansHtml += `उत्तर: <span class="ans-reveal">${KEYS[q.ans]}) ${opts[q.ans]}</span>`;
+    } else {
+      ansHtml += 'उत्तर: __________';
+    }
+    ansHtml += '</div>';
+    card.innerHTML = `
+      <div class="q-num">Q${q.n}${q.warn?' ⚠️':''}</div>
+      <div class="q-text">${qText}</div>
+      <div class="options">${optsHtml}</div>
+      ${ansHtml}
+    `;
+    main.appendChild(card);
+  });
+}
+
+function answer(idx, opt) {
+  if(userAnswers[idx] !== null) return;
+  if(showAllMode) return;
+  userAnswers[idx] = opt;
+  updateStats();
+  renderAll(document.getElementById('searchBox').value);
+}
+
+// ========== STATS ==========
+function updateStats() {
+  const attempted = userAnswers.filter(a=>a!==null).length;
+  const correctCount = userAnswers.filter((a,i)=>a===quizData[i].ans).length;
+  const wrongCount = attempted - correctCount;
+  const pct = attempted ? Math.round(correctCount/20*100) : 0;
+  document.getElementById('s-attempted').textContent = attempted;
+  document.getElementById('s-remaining').textContent = 20-attempted;
+  document.getElementById('s-correct').textContent = correctCount;
+  document.getElementById('s-wrong').textContent = wrongCount;
+  document.getElementById('s-score').textContent = correctCount;
+  document.getElementById('s-pct').textContent = pct+'%';
+}
+
+// ========== ANSWER KEY ==========
+function renderAnswerKey() {
+  const grid = document.getElementById('ansGrid');
+  grid.innerHTML = quizData.map(q=>`<div class="ans-item">Q${q.n} → <b>${KEYS[q.ans]}</b></div>`).join('');
+}
+
+function copyAnswerKey() {
+  const txt = quizData.map(q=>`Q${q.n} → ${KEYS[q.ans]}`).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>showToast('✅ Answer Key Copied!'));
+}
+
+// ========== SHOW ALL (BOTTOM BUTTON) ==========
+function toggleShowAll() {
+  showAllMode = !showAllMode;
+  document.getElementById('showAllBtn').textContent = showAllMode ? '🙈 उत्तर छुपाएं' : '👁 सभी उत्तर दिखाएं';
+  renderAll(document.getElementById('searchBox').value);
+}
+
+// ========== LANG TOGGLE ==========
+function toggleLang() {
+  langMode = langMode==='hi' ? 'en' : 'hi';
+  const btn = document.getElementById('langBtn');
+  if(langMode==='en') { btn.textContent = '🔤 Hindi View'; btn.classList.add('active-lang'); }
+  else { btn.textContent = '🔤 English View'; btn.classList.remove('active-lang'); }
+  renderAll(document.getElementById('searchBox').value);
+}
+
+// ========== RESET ==========
+function resetAll() {
+  if(!confirm('सभी उत्तर Reset होंगे। क्या आप sure हैं?')) return;
+  userAnswers = new Array(20).fill(null);
+  showAllMode = false;
+  document.getElementById('showAllBtn').textContent = '👁 सभी उत्तर दिखाएं';
+  document.getElementById('searchBox').value = '';
+  updateStats();
+  renderAll();
+  showToast('🔄 Quiz Reset हो गया!');
+}
+
+// ========== SEARCH ==========
+function searchQuiz(val) { renderAll(val); }
+
+function matchesSearch(q, low) {
+  if(!low) return true;
+  const qText = langMode==='en' ? q.eq : q.q;
+  const opts = langMode==='en' ? q.eopts : q.opts;
+  const qNum = q.n;
+  const trimmed = low.trim();
+  // Normalize: remove spaces and trailing dot e.g. "Q1.", "Q 1", "q1", "1" -> "1"
+  let norm = trimmed.replace(/\s+/g,'').replace(/\.$/,'');
+  if(/^q?\d+$/.test(norm)) {
+    // Pure number search (with or without "q" prefix) -> exact match only
+    norm = norm.replace(/^q/,'');
+    return norm === String(qNum);
+  }
+  // Normal text search across question text/options
+  const searchableFull = (qText+' '+opts.join(' ')).toLowerCase();
+  return searchableFull.includes(trimmed);
+}
+
+// ========== THEME ==========
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const btn = document.getElementById('themeBtn');
+  btn.textContent = document.body.classList.contains('light') ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+
+// ========== RESULT ==========
+function showResult() {
+  bumpAndShowCounter('attempts', 'lc-attempts');
+  const attempted = userAnswers.filter(a=>a!==null).length;
+  const correctCount = userAnswers.filter((a,i)=>a!==null && a===quizData[i].ans).length;
+  const wrongCount = userAnswers.filter((a,i)=>a!==null && a!==quizData[i].ans).length;
+  const skipped = 20 - attempted;
+  const pct = Math.round(correctCount/20*100);
+  document.getElementById('rScore').textContent = correctCount+'/20';
+  document.getElementById('rPct').textContent = 'Score: '+pct+'%';
+  document.getElementById('rCorrect').textContent = correctCount;
+  document.getElementById('rWrong').textContent = wrongCount;
+  document.getElementById('rSkipped').textContent = skipped;
+  let emoji='🏆', gradeText='', gradeClass='';
+  if(pct>=80){emoji='🏆';gradeText='🥇 Excellent! CPCT Topper Level';gradeClass='grade-a';}
+  else if(pct>=60){emoji='😊';gradeText='👍 Good! थोड़ी और Practice करें';gradeClass='grade-b';}
+  else if(pct>=40){emoji='😐';gradeText='📚 Average – Revision जरूरी है';gradeClass='grade-c';}
+  else{emoji='😔';gradeText='❗ Need Improvement – मेहनत जारी रखें!';gradeClass='grade-d';}
+  document.getElementById('rEmoji').textContent = emoji;
+  const gradeEl = document.getElementById('rGrade');
+  gradeEl.textContent = gradeText;
+  gradeEl.className = 'result-grade '+gradeClass;
+  document.getElementById('resultOverlay').classList.add('show');
+}
+function closeResult() { document.getElementById('resultOverlay').classList.remove('show'); }
+
+// ========== START PAGE ==========
+function startQuiz() {
+  document.getElementById('startOverlay').classList.add('hide');
+}
+
+// ========== TOAST ==========
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ========== BACK TO TOP ==========
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backTopBtn');
+  if(window.scrollY > 300) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+// ========== CLOSE RESULT ON OVERLAY CLICK ==========
+document.getElementById('resultOverlay').addEventListener('click', function(e){
+  if(e.target===this) closeResult();
+});
+
+// ========== LIVE GLOBAL COUNTERS (Views & Attempts) ==========
+const COUNTER_BASE = 'https://countapi.mileshilliard.com/api/v1';
+const COUNTER_NS = 'studyviva_cpct_top20_q2';
+
+async function bumpAndShowCounter(key, elId) {
+  const el = document.getElementById(elId);
+  try {
+    const res = await fetch(`${COUNTER_BASE}/hit/${COUNTER_NS}_${key}`);
+    const data = await res.json();
+    if(data && data.value !== undefined) el.textContent = data.value;
+    else el.textContent = '—';
+  } catch(e) {
+    el.textContent = '—'; // service unavailable, fail silently
+  }
+}
+
+async function showOnlyCounter(key, elId) {
+  const el = document.getElementById(elId);
+  try {
+    const res = await fetch(`${COUNTER_BASE}/get/${COUNTER_NS}_${key}`);
+    const data = await res.json();
+    if(data && data.value !== undefined) el.textContent = data.value;
+    else el.textContent = '—';
+  } catch(e) {
+    el.textContent = '—';
+  }
+}
+
+// View count bumps every page load
+bumpAndShowCounter('views', 'lc-views');
+// Attempt count only displayed initially (bumped only on Submit)
+showOnlyCounter('attempts', 'lc-attempts');
+
+// ========== INIT ==========
+renderAll();
+updateStats();
+</script>
+</body>
+</html>
